@@ -1,0 +1,23 @@
+# GameZone PK
+
+> GameZone PK offers free original browser games that can be played instantly without downloads or an account, plus gaming news, reviews and practical guides.
+
+## Core pages
+
+- [Home](https://gamezone-pk.onrender.com/): Featured games, latest articles and popular categories.
+- [All Games](https://gamezone-pk.onrender.com/games.html): Search and browse all 12 original browser games.
+- [Categories](https://gamezone-pk.onrender.com/categories.html): Browse games by category.
+- [Gaming News](https://gamezone-pk.onrender.com/news.html): Original gaming news and explainers.
+- [Game Reviews](https://gamezone-pk.onrender.com/reviews.html): Reviews of GameZone PK's original games.
+- [Gaming Guides](https://gamezone-pk.onrender.com/guides.html): Practical guides for browser and mobile gaming.
+- [About GameZone PK](https://gamezone-pk.onrender.com/about.html): Information about the website and its original games.
+- [Contact](https://gamezone-pk.onrender.com/contact.html): Contact GameZone PK.
+
+## Popular games
+
+- [Neon Snake](https://gamezone-pk.onrender.com/games/snake.html)
+- [2048 Puzzle](https://gamezone-pk.onrender.com/games/2048.html)
+- [Neon Space Shooter](https://gamezone-pk.onrender.com/games/space-shooter.html)
+- [Memory Match](https://gamezone-pk.onrender.com/games/memory-match.html)
+- [Block Stack](https://gamezone-pk.onrender.com/games/block-stack.html)
+- [Pong vs AI](https://gamezone-pk.onrender.com/games/pong.html)
