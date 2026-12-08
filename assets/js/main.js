@@ -21,7 +21,7 @@ function apiPost(path, data) {
 
 document.addEventListener('DOMContentLoaded', function(){
   var ham=document.querySelector('.hamburger'), nav=document.querySelector('nav.main');
-  if(ham&&nav){ham.addEventListener('click',function(){nav.classList.toggle('open');});}
+  if(ham&&nav){ham.addEventListener('click',function(){var open=nav.classList.toggle('open');ham.setAttribute('aria-expanded',open?'true':'false');});}
 
   // newsletter — tries the real backend first; if the API is unreachable
   // (static hosting with no backend), falls back to localStorage and says so.
