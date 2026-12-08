@@ -424,9 +424,8 @@ app.use(express.static(FRONTEND_DIR, {
   lastModified: true,
   setHeaders: (res, filePath) => {
     if (/\.(?:css|js|png|jpg|jpeg|gif|svg|ico|webp|woff2?)$/i.test(filePath)) {
-      // Assets are not fingerprinted, so use a one-day cache with
-      // stale-while-revalidate instead of an unsafe immutable policy.
-      res.setHeader("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+      // HTML references versioned asset URLs, so a 30-day cache is safe.
+      res.setHeader("Cache-Control", "public, max-age=2592000, stale-while-revalidate=604800");
     } else if (/\.html?$/i.test(filePath)) {
       res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
     } else if (/\.(?:txt|xml)$/i.test(filePath)) {
