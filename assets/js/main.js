@@ -5,6 +5,7 @@
 //   var API_BASE = "https://gamezone-pk-backend.onrender.com";
 // and re-deploy the frontend. Leave it "" when backend and frontend share a domain.
 var API_BASE = "";
+var MAIN_SCRIPT_SRC = document.currentScript ? document.currentScript.src : "";
 
 function apiPost(path, data) {
   return fetch(API_BASE + path, {
@@ -55,9 +56,11 @@ document.addEventListener('DOMContentLoaded', function(){
   var sb=document.getElementById('siteSearchBtn');
   if(sb){sb.addEventListener('click',function(){var q=document.getElementById('siteSearch');if(q&&q.value.trim()){window.location.href=(window.location.pathname.indexOf('/games/')>-1||window.location.pathname.indexOf('/categories/')>-1?'../games.html':'games.html')+'?q='+encodeURIComponent(q.value.trim());}});}
 
-  // recently played
+  // recently played (games-data.js is lazy-loaded only when needed)
   var rp=document.getElementById('recentlyPlayed');
-  if(rp&&typeof GAMES_DATA!=='undefined'){var recent=JSON.parse(localStorage.getItem('gzpk-recent')||'[]');if(recent.length){var html='';recent.slice(0,4).forEach(function(slug){var g=GAMES_DATA.find(function(x){return x.slug===slug;});if(g)html+='<div class="card"><div class="thumb" style="background:'+g.color+'22"><span class=\"thumb-letter\" style=\"text-shadow:0 0 26px '+g.color+'\">'+g.title.charAt(0)+'</span></div><div class="card-body"><h3><a href="games/'+g.slug+'.html">'+g.title+'</a></h3><p>'+g.desc+'</p><a class="btn small" href="games/'+g.slug+'.html">Play Again</a></div></div>';});if(html){rp.innerHTML=html;var sec=document.getElementById('recentSection');if(sec)sec.style.display='block';}}}
+  var recent=[];try{recent=JSON.parse(localStorage.getItem('gzpk-recent')||'[]');}catch(e){}
+  function renderRecent(){if(!rp||typeof GAMES_DATA==='undefined'||!recent.length)return;var html='';recent.slice(0,4).forEach(function(slug){var g=GAMES_DATA.find(function(x){return x.slug===slug;});if(g)html+='<div class="card"><div class="thumb" style="background:'+g.color+'22"><span class=\"thumb-letter\" style=\"text-shadow:0 0 26px '+g.color+'\">'+g.title.charAt(0)+'</span></div><div class="card-body"><h3><a href="games/'+g.slug+'.html">'+g.title+'</a></h3><p>'+g.desc+'</p><a class="btn small" href="games/'+g.slug+'.html">Play Again</a></div></div>';});if(html){rp.innerHTML=html;var sec=document.getElementById('recentSection');if(sec)sec.style.display='block';}}
+  if(rp&&recent.length){if(typeof GAMES_DATA!=='undefined'){renderRecent();}else{var gs=document.createElement('script');gs.src=(MAIN_SCRIPT_SRC?MAIN_SCRIPT_SRC.replace(/main\.js(?:\?.*)?$/,'games-data.js?v=20261208b'):'assets/js/games-data.js?v=20261208b');gs.onload=renderRecent;document.head.appendChild(gs);}}
 });
 function recordPlay(slug){try{var r=JSON.parse(localStorage.getItem('gzpk-recent')||'[]');r=r.filter(function(x){return x!==slug;});r.unshift(slug);localStorage.setItem('gzpk-recent',JSON.stringify(r.slice(0,8)));}catch(e){}}
 function toggleFullscreen(el){var t=document.getElementById('gameArea')||el;if(document.fullscreenElement){document.exitFullscreen();}else if(t.requestFullscreen){t.requestFullscreen();}}
