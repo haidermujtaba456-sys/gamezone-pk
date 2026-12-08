@@ -463,3 +463,14 @@ footer.site p{color:#aeb9d2}
   .card-body{padding:12px}
   .hero-cats a{padding:9px 15px}
 }
+
+/* Performance/accessibility pass (2026-12-08): system fonts, AA contrast, focus + touch targets */
+:root{--muted:#5f6878;--faint:#5f6878;--accent:#b90f74;--gold:#9a6700}
+body,h1,h2,h3,h4,.logo-icon text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.hero-cats span{color:#0f766e}
+.section-head a{display:inline-flex;align-items:center;min-height:40px;padding:9px 16px}
+nav.main a{display:inline-flex;align-items:center;min-height:40px}
+.hamburger{min-width:44px;min-height:44px}
+.search-box input,.search-box button{min-height:44px}
+.hero-search input,.hero-search button{min-height:48px}
