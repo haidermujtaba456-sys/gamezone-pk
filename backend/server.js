@@ -419,7 +419,21 @@ app.use((req, res, next) => {
   }
   next();
 });
-app.use(express.static(FRONTEND_DIR));
+app.use(express.static(FRONTEND_DIR, {
+  etag: true,
+  lastModified: true,
+  setHeaders: (res, filePath) => {
+    if (/\.(?:css|js|png|jpg|jpeg|gif|svg|ico|webp|woff2?)$/i.test(filePath)) {
+      // Assets are not fingerprinted, so use a one-day cache with
+      // stale-while-revalidate instead of an unsafe immutable policy.
+      res.setHeader("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+    } else if (/\.html?$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+    } else if (/\.(?:txt|xml)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+    }
+  },
+}));
 app.get("/api/*", (req, res) => res.status(404).json({ error: "API route not found." }));
 app.use((err, req, res, next) => {
   console.error("[error]", err && err.message);
